@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="background-circles">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<div class="container">
+  <p id="nowPlaying">No song playing</p>
+  <h1>🎵 Music Player</h1>
+
+  <!-- AUDIO -->
+  <audio id="audio"></audio>
+
+  <!-- 💿 DISC -->
+  <div class="disc"></div>
+
+  <!-- ⏱ TIME -->
+  <div class="time">
+    <span id="currentTime">0:00</span>
+    <span id="duration">0:00</span>
+  </div>
+
+  <!-- 📊 PROGRESS BAR -->
+  <input type="range" id="progress" value="0" min="0" max="100">
+
+  <!-- 🎧 EQUALIZER -->
+  <div class="equalizer">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- SEARCH -->
+  <input type="text" id="search" placeholder="Search song...">
+
+  <!-- PLAYLIST -->
+  <ul id="playlist"></ul>
+
+  <!-- BOTTOM CONTROL PANEL -->
+  <div class="bottom-controls">
+
+    <!-- Upload -->
+    <label class="control-btn">
+      ⬆
+      <input type="file" id="upload" accept="audio/*" hidden>
+    </label>
+
+    <button onclick="prevSong()">⏮</button>
+    <button onclick="playSong()">▶</button>
+    <button onclick="pauseSong()">⏸</button>
+    <button onclick="nextSong()">⏭</button>
+
+    <!-- Dark Mode -->
+    <button id="toggleMode">🌙</button>
+
+  </div>
+
+  <!-- VOLUME -->
+  <input type="range" id="volume" min="0" max="1" step="0.1">
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

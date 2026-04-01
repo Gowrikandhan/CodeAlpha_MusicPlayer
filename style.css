@@ -1,0 +1,193 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial;
+}
+
+/* CENTER PAGE */
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(270deg,#ff00cc,#3333ff,#00e5ff);
+  background-size:800% 800%;
+  animation: gradientMove 15s infinite;
+  color:white;
+}
+
+/* background animation */
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* PLAYER BOX */
+.container{
+  width:380px;
+  padding:20px;
+  border-radius:20px;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(15px);
+  text-align:center;
+  box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+h1{
+  margin-bottom:10px;
+}
+
+/* SEARCH */
+#search{
+  width:100%;
+  padding:8px;
+  border:none;
+  border-radius:8px;
+  margin-bottom:10px;
+}
+
+/* PLAYLIST */
+#playlist{
+  list-style:none;
+  max-height:160px;
+  overflow-y:auto;
+  margin-bottom:15px;
+}
+
+#playlist li{
+  padding:8px;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+  cursor:pointer;
+}
+
+#playlist li:hover{
+  background:rgba(255,255,255,0.2);
+}
+
+/* BOTTOM CONTROL BAR */
+.bottom-controls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  margin-top:10px;
+}
+
+/* BUTTON STYLE */
+.bottom-controls button,
+.control-btn{
+  padding:10px 14px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  background:linear-gradient(45deg,#ff00cc,#00e5ff);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.bottom-controls button:hover,
+.control-btn:hover{
+  transform:scale(1.1);
+}
+
+/* VOLUME */
+input[type="range"]{
+  width:100%;
+  margin-top:15px;
+}
+
+/* LIGHT MODE */
+.light{
+  background:white;
+  color:black;
+}
+
+.light .container{
+  background:white;
+  color:black;
+}
+
+/* NOW PLAYING TEXT */
+#nowPlaying{
+  margin:10px 0;
+  font-size:16px;
+  font-weight:bold;
+  color:#00e5ff;
+}
+
+
+/* ===== 3D FLOATING CIRCLES BACKGROUND ===== */
+
+.background-circles{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.background-circles span{
+  position:absolute;
+  border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff55, #00e5ff22, transparent);
+  
+  /* 3D effect */
+  box-shadow:
+    inset -5px -5px 10px rgba(0,0,0,0.2),
+    inset 5px 5px 15px rgba(255,255,255,0.2),
+    0 0 20px rgba(0,229,255,0.3);
+
+  animation: floatCircle linear infinite;
+}
+
+/* DIFFERENT SIZES + POSITIONS */
+.background-circles span:nth-child(1){
+  width:80px; height:80px;
+  left:10%; top:90%;
+  animation-duration:12s;
+}
+
+.background-circles span:nth-child(2){
+  width:120px; height:120px;
+  left:30%; top:95%;
+  animation-duration:16s;
+}
+
+.background-circles span:nth-child(3){
+  width:60px; height:60px;
+  left:50%; top:92%;
+  animation-duration:10s;
+}
+
+.background-circles span:nth-child(4){
+  width:100px; height:100px;
+  left:70%; top:97%;
+  animation-duration:14s;
+}
+
+.background-circles span:nth-child(5){
+  width:70px; height:70px;
+  left:85%; top:93%;
+  animation-duration:11s;
+}
+
+/* FLOATING ANIMATION */
+@keyframes floatCircle{
+  0%{
+    transform: translateY(0) scale(1);
+    opacity:0;
+  }
+  20%{opacity:1;}
+  50%{
+    transform: translateY(-250px) scale(1.2);
+  }
+  100%{
+    transform: translateY(-500px) scale(1);
+    opacity:0;
+  }
+}
